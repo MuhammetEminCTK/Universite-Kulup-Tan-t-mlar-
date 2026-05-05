@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ club._name }} | Detaylar</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/webfonts/all.min.css">
+    <style>
+        body { background: #f8f9fa; }
+        .detail-hero { background: linear-gradient(135deg, #0d6efd 0%, #007bff 100%); color: white; padding: 60px 0; border-radius: 0 0 30px 30px; }
+        .info-card { border: none; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); background: #fff; padding: 2rem; }
+        .btn-action { border-radius: 12px; padding: 12px; font-weight: 600; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-dark bg-primary shadow-sm mb-0">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/"><i class="fas fa-arrow-left me-2"></i> Kulüp Rehberi</a>
+        </div>
+    </nav>
+
+    <div class="detail-hero text-center mb-5">
+        <div class="container">
+            <h1 class="display-4 fw-bold">{{ club._name }}</h1>
+            <p class="lead opacity-75">Kulüp Detayları ve Yönetim Paneli</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="info-card mb-4">
+                    <h4 class="fw-bold mb-3"><i class="fas fa-info-circle text-primary me-2"></i>Hakkında</h4>
+                    <p class="text-secondary lead" style="line-height: 1.8;">{{ club._description }}</p>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="info-card">
+                    <h5 class="fw-bold mb-4">Kulüp Künyesi</h5>
+                    <p class="mb-2"><strong><i class="fas fa-users me-2"></i>Üye Sayısı:</strong> {{ club.member_count }}</p>
+                    <p class="mb-2"><strong><i class="fas fa-tag me-2"></i>Tür:</strong> {{ club.get_info().split(']')[0] + ']' }}</p>
+                    <p class="mb-4"><strong><i class="fas fa-user-shield me-2"></i>Sorumlu:</strong> @{{ club.owner }}</p>
+                    
+                    <hr>
+                    
+                    <div class="d-grid gap-2">
+                        {% if session['user'] == club.owner %}
+                            <a href="/edit/{{ club._name }}" class="btn btn-warning btn-action">
+                                <i class="fas fa-edit me-2"></i>Bilgileri Güncelle
+                            </a>
+                            <form action="/delete/{{ club._name }}" method="POST" onsubmit="return confirm('Bu kulübü silmek istediğinize emin misiniz? Bu işlem geri alınamaz.');">
+                                <button type="submit" class="btn btn-danger btn-action w-100">
+                                    <i class="fas fa-trash-alt me-2"></i>Kulübü Sil
+                                </button>
+                            </form>
+                        {% endif %}
+                        <a href="/" class="btn btn-outline-secondary btn-action">Geri Dön</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

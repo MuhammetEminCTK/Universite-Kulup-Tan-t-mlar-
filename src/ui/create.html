@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yeni Kulüp Paneli Aç</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/webfonts/all.min.css">
+    <style>
+        body { background: #f4f7f6; }
+        .create-container { max-width: 800px; margin: 50px auto; }
+        .form-card { border: none; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); background: #fff; padding: 40px; }
+        .step-badge { width: 30px; height: 30px; background: #0d6efd; color: #fff; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-right: 10px; font-weight: bold; }
+        .form-label { font-weight: 600; color: #444; }
+        .btn-create { border-radius: 12px; padding: 15px; font-weight: bold; font-size: 1.1rem; }
+    </style>
+</head>
+<body>
+
+<div class="container create-container">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold text-dark">Yeni Kulüp Paneli Oluştur</h2>
+        <p class="text-muted">Üniversite topluluğunuzu tüm kampüse tanıtın.</p>
+    </div>
+
+    <div class="form-card">
+        <form method="POST">
+            <!-- 1. Bölüm: Temel Bilgiler -->
+            <h5 class="mb-4"><span class="step-badge">1</span> Temel Bilgiler</h5>
+            <div class="row">
+                <div class="col-md-12 mb-3">
+                    <label class="form-label">Kulüp Adı</label>
+                    <input type="text" name="name" class="form-control" placeholder="Örn: Havacılık ve Uzay Kulübü" required>
+                </div>
+                <div class="col-md-12 mb-3">
+                    <label class="form-label">Kulüp Tanıtım Yazısı</label>
+                    <textarea name="description" class="form-control" rows="4" placeholder="Kulübünüzün vizyonunu ve hedeflerini anlatın..." required></textarea>
+                </div>
+            </div>
+
+            <!-- 2. Bölüm: Kategorizasyon -->
+            <h5 class="my-4"><span class="step-badge">2</span> Detaylar ve Tür</h5>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Kulüp Türü</label>
+                    <select name="type" class="form-select" required>
+                        <option value="Akademik">Akademik Kulüp</option>
+                        <option value="Sosyal">Sosyal Kulüp</option>
+                    </select>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Başlangıç Üye Sayısı</label>
+                    <input type="number" name="members" class="form-control" value="1" required>
+                </div>
+                <div class="col-md-12 mb-3">
+                    <label class="form-label">Ek Bilgi (Bölüm veya İlgi Alanı)</label>
+                    <input type="text" name="extra" class="form-control" placeholder="Örn: Mühendislik Fakültesi veya Doğa Sporları">
+                </div>
+            </div>
+
+            <div class="d-grid gap-2 mt-5">
+                <button type="submit" class="btn btn-primary btn-create shadow">
+                    <i class="fas fa-plus-circle me-2"></i> Kulüp Panelini Aktif Et
+                </button>
+                <a href="/" class="btn btn-link text-secondary text-decoration-none">Vazgeç ve Ana Sayfaya Dön</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
