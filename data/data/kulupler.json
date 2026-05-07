@@ -1,0 +1,34 @@
+[
+    {
+        "name": "Yazılım Kulübü",
+        "description": "Yazılım geliştirme projeleri yapar.",
+        "members": 150,
+        "type": "Akademik",
+        "extra": "Bilgisayar Mühendisliği",
+        "owner": "admin"
+    },
+    {
+        "name": "Müzik Kulübü",
+        "description": "Konserler düzenler.",
+        "members": 80,
+        "type": "Sosyal",
+        "extra": "Sanat",
+        "owner": "ali_yilmaz"
+    },
+    {
+        "name": "testtest",
+        "description": "test",
+        "members": 1,
+        "type": "Akademik",
+        "extra": "test",
+        "owner": "m.emnctk"
+    },
+    {
+        "name": "test",
+        "description": "test",
+        "members": 1,
+        "type": "Akademik",
+        "extra": "test",
+        "owner": "m.emnctk"
+    }
+]
